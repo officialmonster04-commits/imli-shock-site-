@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Imli — Shock Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f5f3ff;
+      --bg-card: rgba(255, 255, 255, 0.65);
+      --border-glass: rgba(255, 255, 255, 0.8);
+      --shadow-soft: 0 18px 45px rgba(76, 81, 191, 0.18);
+      --purple: #6d28d9;
+      --purple-soft: #a855f7;
+      --neon: #22c55e;
+      --text-main: #111827;
+      --text-soft: #6b7280;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at top left, rgba(129, 140, 248, 0.40), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.30), transparent 55%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 0.9rem 1.3rem;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to right,
+        rgba(250, 250, 255, 0.9),
+        rgba(244, 244, 255, 0.85)
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: var(--purple);
+    }
+
+    .logo span {
+      color: var(--neon);
+    }
+
+    nav a {
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--neon));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.22s ease-out;
+    }
+
+    nav a:hover {
+      color: var(--purple);
+    }
+
+    nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1.8rem 1.3rem 3rem;
+      flex: 1;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text-soft);
+      margin-bottom: 0.7rem;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--neon), #22c55e);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--purple), var(--purple-soft), var(--neon));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .typing-line {
+      font-size: 1rem;
+      color: var(--text-soft);
+      min-height: 1.5em;
+      margin-top: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.1rem;
+    }
+
+    .cursor {
+      width: 2px;
+      height: 1.1em;
+      background: var(--purple);
+      animation: blink 0.9s steps(1) infinite;
+      margin-left: 2px;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+
+    .hero-sub {
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    .hero-buttons {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out,
+        background 0.18s ease-out, color 0.18s ease-out;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--purple), var(--purple-soft));
+      color: white;
+      box-shadow: 0 14px 30px rgba(129, 140, 248, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 40px rgba(129, 140, 248, 0.55);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--text-soft);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--purple);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px rgba(148, 163, 184, 0.35);
+    }
+
+    .hero-orbit {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto;
+    }
+
+    .hero-circle {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 10%, #eef2ff, #e0fbea);
+      box-shadow: 0 18px 45px rgba(148, 163, 184, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-circle::before {
+      content: "";
+      position: absolute;
+      width: 220%;
+      height: 220%;
+      background:
+        radial-gradient(circle at 10% 0, rgba(129, 140, 248, 0.12), transparent 60%),
+        radial-gradient(circle at 90% 100%, rgba(34, 197, 94, 0.13), transparent 60%);
+      mix-blend-mode: multiply;
+      animation: float-glow 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes float-glow {
+      0% { transform: translate3d(-5px, 0, 0) rotate(0deg); }
+      100% { transform: translate3d(5px, -5px, 0) rotate(3deg); }
+    }
+
+    .hero-avatar-text {
+      position: relative;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .hero-avatar-text h2 {
+      font-size: 1.4rem;
+    }
+
+    .hero-avatar-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    .orbit-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--neon);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.9);
+      animation: orbit 13s linear infinite;
+    }
+
+    .orbit-dot:nth-child(1) { top: -6px; left: 50%; transform-origin: 50% 130px; }
+    .orbit-dot:nth-child(2) { bottom: 0; left: -6px; transform-origin: 130px 50%; }
+    .orbit-dot:nth-child(3) { right: -6px; top: 40%; transform-origin: -20px 50%; }
+
+    @keyframes orbit {
+      from { transform: rotate(0deg) translateX(0); }
+      to { transform: rotate(360deg) translateX(0); }
+    }
+
+    /* GLASS CARDS */
+    .section {
+      margin-bottom: 2.1rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.7rem;
+      color: var(--purple);
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 0.8rem;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border-radius: 1.1rem;
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-soft);
+      padding: 1rem 1.1rem;
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      opacity: 0;
+      background: radial-gradient(circle at top, rgba(129, 140, 248, 0.25), transparent 60%);
+      transition: opacity 0.3s ease-out;
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .glass-card p {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-bottom: 0.4rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.3rem;
+    }
+
+    .chip {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text-soft);
+    }
+
+    .chip.highlight {
+      border-color: var(--purple-soft);
+      color: var(--purple);
+      background: rgba(237, 233, 254, 0.9);
+    }
+
+    /* CONTACT */
+    .contact-line {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .contact-highlight {
+      color: var(--purple);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem 0 1.6rem;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      }
+
+      .hero-title {
+        font-size: 2.7rem;
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">IMLI<span>.</span>WEB</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="badge">
+          <div class="badge-dot"></div>
+          <span>Live from Bihar · JEE 2027</span>
+        </div>
+        <h1 class="hero-title">
+          This insane website is made by
+          <span class="gradient-text">Imli</span>
+        </h1>
+        <div class="typing-line">
+          <span id="typewriter"></span>
+          <span class="cursor"></span>
+        </div>
+        <p class="hero-sub">
+          Class 11 science student · JEE aspirant · Islamic studies lover ·
+          the friend who suddenly dropped a <strong>pro‑level</strong> website link.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="scrollToSection('projects')">
+            See the madness →
+          </button>
+          <button class="btn-ghost" onclick="scrollToSection('about')">
+            Who is Imli?
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-orbit">
+        <div class="hero-circle">
+          <div class="hero-avatar-text">
+            <h2 class="gradient-text">Imli</h2>
+            <span>Designer · Coder · Student</span>
+          </div>
+        </div>
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2 class="section-title">About Imli</h2>
+      <p class="section-sub">
+        A normal student with an abnormal website. Balancing JEE prep, Islamic studies,
+        and the art of making friends say “how did you make this?”.
+      </p>
+      <div class="card-grid">
+        <article class="glass-card">
+          <h3>Academic mode</h3>
+          <p>
+            Focused on Physics, Chemistry, and Mathematics with a long‑term goal of cracking JEE 2027.
+          </p>
+          <div class="chip-row">
+            <span class="chip highlight">JEE 2027</span>
+            <span class="chip">Daily lectures</span>
+            <span class="chip">Problem practice</span>
+          </div>
+        </article>
+        <article class="glass-card">
+          <h3>Spiritual mode</h3>
+          <p>
+            Studies Qur’an, Hadith, and classical texts, trying to connect knowledge with real life.
+          </p>
+          <div class="chip-row">
+            <span class="chip highlight">Islamic studies</span>
+            <span class="chip">Hadith</span>
+            <span class="chip">Tafsir notes</span>
+          </div>
+        </article>
+        <article class="glass-card">
+          <h3>Geek mode</h3>
+          <p>
+            Experiments with layouts, animations, and ideas that look like a full‑time designer made them.
+          </p>
+          <div class="chip-row">
+            <span class="chip highlight">Modern UI</span>
+            <span class="chip">Glassmorphism</span>
+            <span class="chip">Typewriter effect</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2 class="section-title">Things this brain juggles</h2>
+      <p class="section-sub">
+        Not just one side. A mix of competitive exams, deep reading, and creative experiments.
+      </p>
+      <div class="card-grid">
+        <article class="glass-card">
+          <h3>Study stack</h3>
+          <p>JEE focused practice with strong basics, revision, and smart time management.</p>
+          <div class="chip-row">
+            <span class="chip highlight">Physics · Chem · Maths</span>
+            <span class="chip">NCERT</span>
+            <span class="chip">PYQs</span>
+          </div>
+        </article>
+        <article class="glass-card">
+          <h3>Knowledge stack</h3>
+          <p>Qur’an, Hadith, fiqh and comparative readings to understand different traditions.</p>
+          <div class="chip-row">
+            <span class="chip highlight">Qur’an</span>
+            <span class="chip">Hadith</span>
+            <span class="chip">Comparative religion</span>
+          </div>
+        </article>
+        <article class="glass-card">
+          <h3>Creative stack</h3>
+          <p>Modern web design ideas: glassmorphism, soft light UI, subtle motion, and fun micro‑details.</p>
+          <div class="chip-row">
+            <span class="chip highlight">Purple + neon green</span>
+            <span class="chip">Light theme</span>
+            <span class="chip">Animations</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2 class="section-title">Secret projects</h2>
+      <p class="section-sub">
+        This page itself is one project. The rest are loading in the background.
+      </p>
+      <div class="card-grid">
+        <article class="glass-card">
+          <h3>The Shock Website</h3>
+          <p>
+            You are looking at it. A custom light‑theme, glassy, animated site handcrafted to make friends speechless.
+          </p>
+          <div class="chip-row">
+            <span class="chip highlight">Made by Imli</span>
+            <span class="chip">No template</span>
+            <span class="chip">Pure HTML · CSS · JS</span>
+          </div>
+        </article>
+        <article class="glass-card">
+          <h3>Study vault (idea)</h3>
+          <p>
+            A future page where JEE notes, question lists, and revision plans will live in an organised way.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Coming soon</span>
+            <span class="chip">Time‑table</span>
+            <span class="chip">Topic tracker</span>
+          </div>
+        </article>
+        <article class="glass-card">
+          <h3>Deen notes (idea)</h3>
+          <p>
+            Another future section for summarised ayat, ahadith, and personal reflections.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Short notes</span>
+            <span class="chip">Personal reflections</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2 class="section-title">Say hi to Imli</h2>
+      <p class="section-sub">
+        If you reached this part, respect. Now you also know who secretly made this whole thing.
+      </p>
+      <p class="contact-line">
+        Replace this text with your real contact:
+        <span class="contact-highlight">yourmail@example.com</span>
+        or any handle you want to share.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Imli · This entire crazy website is created by me.
+  </footer>
+
+  <script>
+    // YEAR
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // SMOOTH SCROLL
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({
+        top: el.offsetTop - 70,
+        behavior: "smooth"
+      });
+    }
+
+    // SIMPLE TYPEWRITER EFFECT
+    const lines = [
+      "JEE 2027 aspirant, building something bigger.",
+      "Mixing study, Deen, and design into one life.",
+      "You are officially on a website coded by Imli."
+    ];
+
+    let lineIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    const speed = 80;
+    const holdTime = 1500;
+    const el = document.getElementById("typewriter");
+
+    function typeLoop() {
+      const current = lines[lineIndex];
+
+      if (!deleting) {
+        el.textContent = current.slice(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, holdTime);
+          return;
+        }
+      } else {
+        el.textContent = current.slice(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          deleting = false;
+          lineIndex = (lineIndex + 1) % lines.length;
+        }
+      }
+
+      setTimeout(typeLoop, deleting ? speed / 2 : speed);
+    }
+
+    typeLoop();
+  </script>
+</body>
+</html>
